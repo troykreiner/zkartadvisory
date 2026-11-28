@@ -6,6 +6,7 @@
 //
 //   Resend:     RESEND_API_KEY, RESEND_AUDIENCE_ID
 //   Mailchimp:  MAILCHIMP_API_KEY, MAILCHIMP_LIST_ID   (key ends in -usXX)
+//               New signups are tagged "zkartadvisory.com" in Mailchimp.
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -36,7 +37,7 @@ export default async function handler(req, res) {
           Authorization: `Basic ${Buffer.from(`any:${MAILCHIMP_API_KEY}`).toString("base64")}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ email_address: email, status: "subscribed" }),
+        body: JSON.stringify({ email_address: email, status: "subscribed", tags: ["zkartadvisory.com"] }),
       });
       if (r.ok) return res.status(200).json({ ok: true });
       const body = await r.json().catch(() => ({}));
