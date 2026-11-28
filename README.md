@@ -29,6 +29,9 @@ npm run dev   # serves the folder at http://localhost:3000
 Hosted on Vercel, connected to this GitHub repo. Every push to `main` deploys live automatically.
 
 ### Newsletter
+Signups go to Troy's Mailchimp audience (ID `c39b467dab`) and are tagged `zkartadvisory.com`.
+To email only ZK subscribers, send a campaign to that tag.
+
 Set ONE of these in Vercel → Project → Settings → Environment Variables:
 - `RESEND_API_KEY` + `RESEND_AUDIENCE_ID`, or
 - `MAILCHIMP_API_KEY` + `MAILCHIMP_LIST_ID`
