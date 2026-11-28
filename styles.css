@@ -53,6 +53,15 @@ h1 {
 }
 .intro { font-size: 1.125rem; margin-top: 1.5rem; }
 .intro p { line-height: 1.5rem; }
+/* Small muted note (e.g. no-submissions disclaimer) */
+.note {
+  color: var(--muted);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: -0.025em;
+  margin-top: 1.5rem;
+}
 .underline { border-bottom: 1px solid var(--fg); }
 
 /* Outline button used for Contact + Subscribe */
