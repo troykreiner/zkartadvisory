@@ -4,14 +4,14 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/libre-caslon-text.woff2") format("woff2");
+  src: url("fonts/libre-caslon-text.woff2") format("woff2");
 }
 @font-face {
   font-family: "Public Sans";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/public-sans.woff2") format("woff2");
+  src: url("fonts/public-sans.woff2") format("woff2");
 }
 
 /* ---------- Design tokens: change colors/fonts here ---------- */
