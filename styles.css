@@ -25,6 +25,8 @@
 }
 
 /* ---------- Base ---------- */
+/* Thin, crisp text on the dark background (matches the original site) */
+* { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
 *, *::before, *::after { box-sizing: border-box; border: 0 solid; margin: 0; padding: 0; }
 html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; line-height: 1.5; }
 body { font-family: var(--sans); }
