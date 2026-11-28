@@ -1,0 +1,9 @@
+{
+  "name": "zkartadvisory",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes serve .",
+    "images": "node tools/generate-images.cjs"
+  }
+}
