@@ -20,6 +20,7 @@
   --fg: #e4e4e4;            /* main text */
   --muted: #8d8d94;         /* testimonials text */
   --input-bg: rgba(228, 228, 228, 0.26);
+  --error: #f0a39a;         /* soft red for form errors, readable on the navy */
   --serif: "Libre Caslon Text", "Times New Roman", serif;
   --sans: "Public Sans", Arial, sans-serif;
 }
@@ -124,6 +125,8 @@ footer {
 }
 .footer-links { display: flex; flex-direction: column; row-gap: 1rem; }
 .press { display: flex; align-items: center; column-gap: 0.25rem; }
+/* Newsletter form + its states: hover, focus, loading, success, error */
+.newsletter { position: relative; }
 form { display: flex; align-items: stretch; column-gap: 0.25rem; margin-top: 0.5rem; }
 form input {
   font-size: 0.75rem;
@@ -131,12 +134,36 @@ form input {
   outline: none;
   border-radius: 0;
   background: var(--input-bg);
+  border: 1px solid transparent;
   padding: 0 0.5rem;
   width: 100%;
+  transition: background-color 150ms, border-color 150ms;
 }
-form input::placeholder { color: var(--fg); opacity: 0.8; }
-form .button { padding: 0.75rem 0.5rem; margin-left: 0.25rem; }
-form .button.done { background: var(--fg); color: var(--bg); }
+form input::placeholder { color: var(--fg); opacity: 0.8; transition: opacity 150ms; }
+form input:hover { background: rgba(228, 228, 228, 0.32); }
+form input:focus { background: rgba(228, 228, 228, 0.36); border-color: var(--fg); }
+form input:focus::placeholder { opacity: 0.45; }
+form input:disabled { opacity: 0.6; cursor: default; }
+form input[aria-invalid="true"] { border-color: var(--error); }
+
+.button { transition: background-color 150ms, color 150ms, opacity 150ms; }
+.button:focus-visible, a:focus-visible { outline: 1px solid var(--fg); outline-offset: 3px; }
+.button:active { opacity: 0.8; }
+form .button { padding: 0.75rem 0.5rem; margin-left: 0.25rem; min-width: 7.5rem; }
+form .button:disabled { cursor: default; }
+form[data-state="loading"] .button { opacity: 0.7; }
+form[data-state="loading"] .button:hover { background: none; color: var(--fg); }
+form[data-state="success"] .button,
+form[data-state="success"] .button:hover { background: var(--fg); color: var(--bg); opacity: 1; }
+
+.form-status { margin-top: 0.5rem; min-height: 1rem; color: var(--muted); }
+.form-status:empty { display: none; }
+.form-status.is-error { color: var(--error); }
+.form-status.is-success { color: var(--fg); }
+
+@media (prefers-reduced-motion: reduce) {
+  form input, form input::placeholder, .button { transition: none; }
+}
 
 /* ---------- Tablet (768px+) ---------- */
 @media (min-width: 768px) {
@@ -158,6 +185,7 @@ form .button.done { background: var(--fg); color: var(--bg); }
   .footer-links { flex-direction: row; row-gap: 0; column-gap: 4rem; }
   .newsletter { display: flex; align-items: center; column-gap: 0.25rem; }
   form { margin-top: 0; }
+  .form-status { position: absolute; left: 0; right: 0; top: 100%; text-align: right; white-space: nowrap; }
   form input { width: auto; }
   form .button { padding-top: 0; padding-bottom: 0; margin-left: 0; }
 }

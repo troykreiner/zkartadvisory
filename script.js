@@ -68,34 +68,70 @@
 
 // ---------- Newsletter form ----------
 // Posts { email } as JSON to /api/subscribe (see api/subscribe.js).
+// States: idle -> loading -> success | error. Messages show under the form.
 (function () {
   const form = document.querySelector("[data-newsletter]");
   if (!form) return;
   const button = form.querySelector("button");
   const input = form.querySelector("input");
-  const setState = (label, disabled, done) => {
-    button.textContent = label;
-    button.disabled = !!disabled;
-    button.classList.toggle("done", !!done);
+  const status = document.getElementById("newsletter-status");
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  const MESSAGES = {
+    invalid: "PLEASE ENTER A VALID EMAIL ADDRESS.",
+    rejected: "THAT EMAIL COULDN'T BE ADDED. PLEASE TRY ANOTHER.",
+    error: "SOMETHING WENT WRONG. PLEASE TRY AGAIN.",
+    offline: "YOU APPEAR TO BE OFFLINE. PLEASE TRY AGAIN.",
+    success: "THANK YOU. YOU'RE ON THE LIST.",
+    already: "YOU'RE ALREADY ON THE LIST. THANK YOU.",
   };
+
+  function setState(state, message) {
+    form.dataset.state = state;
+    const busy = state === "loading";
+    const done = state === "success";
+    button.textContent = busy ? "SUBSCRIBING…" : done ? "SUBSCRIBED" : "SUBSCRIBE";
+    button.disabled = busy || done;
+    input.disabled = done;
+    form.setAttribute("aria-busy", busy ? "true" : "false");
+    input.setAttribute("aria-invalid", state === "error" && message === MESSAGES.invalid ? "true" : "false");
+    status.textContent = message || "";
+    status.classList.toggle("is-error", state === "error");
+    status.classList.toggle("is-success", done);
+  }
+
+  // Clear an error as soon as the visitor starts fixing it.
+  input.addEventListener("input", () => {
+    if (form.dataset.state === "error") setState("idle");
+  });
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (form.dataset.state === "loading" || form.dataset.state === "success") return;
     const email = input.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return setState("TRY AGAIN");
-    setState("...", true);
+    if (!EMAIL_RE.test(email)) {
+      setState("error", MESSAGES.invalid);
+      input.focus();
+      return;
+    }
+    setState("loading");
     try {
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ email }),
       });
-      if (res.ok) return setState("SUBSCRIBED", true, true);
-      setState(res.status >= 400 && res.status < 500 ? "TRY AGAIN" : "ERROR");
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) return setState("success", data.already ? MESSAGES.already : MESSAGES.success);
+      if (data.error === "invalid_email") return setState("error", MESSAGES.invalid);
+      if (res.status >= 400 && res.status < 500) return setState("error", MESSAGES.rejected);
+      setState("error", MESSAGES.error);
     } catch {
-      setState("ERROR");
+      setState("error", navigator.onLine === false ? MESSAGES.offline : MESSAGES.error);
     }
   });
+
+  setState("idle");
 })();
 
 // ---------- Footer year ----------

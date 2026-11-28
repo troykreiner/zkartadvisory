@@ -41,7 +41,7 @@ export default async function handler(req, res) {
       });
       if (r.ok) return res.status(200).json({ ok: true });
       const body = await r.json().catch(() => ({}));
-      if (body.title === "Member Exists") return res.status(200).json({ ok: true });
+      if (body.title === "Member Exists") return res.status(200).json({ ok: true, already: true });
       if (r.status === 400) return res.status(400).json({ error: "rejected" });
       throw new Error(`Mailchimp ${r.status}: ${JSON.stringify(body)}`);
     }

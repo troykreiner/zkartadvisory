@@ -82,10 +82,11 @@
           </a>
           <div class="newsletter">
             <span>SIGN UP FOR THE OCCASIONAL NEWSLETTER:</span>
-            <form data-newsletter>
-              <input type="email" name="email" required placeholder="ENTER YOUR EMAIL" aria-label="Email address">
+            <form data-newsletter novalidate>
+              <input type="email" name="email" id="newsletter-email" required autocomplete="email" placeholder="ENTER YOUR EMAIL" aria-label="Email address" aria-describedby="newsletter-status">
               <button class="button" type="submit">SUBSCRIBE</button>
             </form>
+            <p class="form-status" id="newsletter-status" role="status" aria-live="polite"></p>
           </div>
         </div>
         <div>© COPYRIGHT <span data-year>2026</span></div>
